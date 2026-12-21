@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ r.name }} — Resume</title>
+<style>
+  /* ATS-safe: single column, real text, standard headings, no tables/images/icons. */
+  @page { size: Letter; margin: 0.45in 0.55in; }
+  body { font-family: Calibri, "Helvetica Neue", Arial, sans-serif; font-size: {{ font }}pt; line-height: 1.22; color: #111; margin: 0; }
+  h1 { font-size: {{ font + 9 }}pt; margin: 0 0 2pt 0; text-align: center; letter-spacing: 0.5pt; }
+  .contact { text-align: center; font-size: {{ font - 0.5 }}pt; margin-bottom: 6pt; }
+  h2 { font-size: {{ font + 1 }}pt; text-transform: uppercase; letter-spacing: 0.8pt; border-bottom: 1px solid #333;
+       margin: {{ gap }}pt 0 3pt 0; padding-bottom: 1pt; }
+  .row { overflow: hidden; }
+  .left { float: left; font-weight: bold; }
+  .right { float: right; }
+  .sub { font-style: italic; }
+  ul { margin: 1pt 0 {{ gap - 2 }}pt 14pt; padding: 0; }
+  li { margin: 0 0 1pt 0; }
+  p { margin: 0 0 3pt 0; }
+  .skills b { font-weight: bold; }
+</style>
+</head>
+<body>
+  <h1>{{ r.name }}</h1>
+  <div class="contact">{{ r.contact | join(" | ") }}</div>
+
+  {% if r.summary %}<h2>Summary</h2><p>{{ r.summary }}</p>{% endif %}
+
+  {% if r.education %}
+  <h2>Education</h2>
+  {% for e in r.education %}
+    <div class="row"><span class="left">{{ e.school }}</span><span class="right">{{ e.when }}</span></div>
+    <div>{{ e.degree }}{% if e.major and e.major not in e.degree %}, {{ e.major }}{% endif %}{% if e.gpa %} — GPA: {{ e.gpa }}{% endif %}</div>
+  {% endfor %}
+  {% endif %}
+
+  {% if r.skills %}
+  <h2>Skills</h2>
+  <div class="skills">{% for label, items in r.skills %}<p><b>{{ label }}:</b> {{ items | join(", ") }}</p>{% endfor %}</div>
+  {% endif %}
+
+  {% if r.experience %}
+  <h2>Experience</h2>
+  {% for x in r.experience %}
+    <div class="row"><span class="left">{{ x.title }}</span><span class="right">{{ x.when }}</span></div>
+    <div class="sub">{{ x.org }}{% if x.location %}, {{ x.location }}{% endif %}</div>
+    <ul>{% for b in x.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+  {% endfor %}
+  {% endif %}
+
+  {% if r.projects %}
+  <h2>Projects</h2>
+  {% for p in r.projects %}
+    <div class="row"><span class="left">{{ p.name }}</span>{% if p.tech %}<span class="right">{{ p.tech | join(", ") }}</span>{% endif %}</div>
+    {% if p.bullets %}<ul>{% for b in p.bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% elif p.description %}<ul><li>{{ p.description }}</li></ul>{% endif %}
+  {% endfor %}
+  {% endif %}
+
+  {% if r.certifications %}<h2>Certifications</h2><p>{{ r.certifications | join(" · ") }}</p>{% endif %}
+</body>
+</html>

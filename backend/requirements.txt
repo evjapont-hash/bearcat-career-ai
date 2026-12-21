@@ -1,0 +1,17 @@
+fastapi>=0.115
+uvicorn[standard]>=0.32
+sqlalchemy>=2.0.36
+pydantic>=2.9
+pydantic-settings>=2.6
+python-multipart>=0.0.12
+httpx>=0.27
+beautifulsoup4>=4.12
+pdfplumber>=0.11
+pypdf>=5.0
+jinja2>=3.1
+pyyaml>=6.0
+ddgs>=9.0
+stripe>=11.0
+playwright>=1.48
+xhtml2pdf>=0.2.16
+pytest>=8.3

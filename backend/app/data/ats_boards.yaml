@@ -1,0 +1,39 @@
+# Public ATS job boards searched on every run (no API key needed).
+# Each entry is a company's PUBLIC board token — the slug in its careers URL:
+#   Greenhouse: https://boards.greenhouse.io/<token>      -> boards-api.greenhouse.io/v1/boards/<token>/jobs
+#   Lever:      https://jobs.lever.co/<token>             -> api.lever.co/v0/postings/<token>
+#   Ashby:      https://jobs.ashbyhq.com/<token>          -> api.ashbyhq.com/posting-api/job-board/<token>
+# Add employers your students target. Tokens that 404 are skipped with a warning.
+# (Many Cincinnati employers — P&G, Kroger, GE Aerospace, Fifth Third — use Workday, which has no
+#  public JSON API; those roles arrive via SerpApi Google Jobs instead.)
+
+greenhouse:
+  - { token: "8451", company: "84.51° (Cincinnati)" }
+  - { token: stripe, company: Stripe }
+  - { token: airbnb, company: Airbnb }
+  - { token: figma, company: Figma }
+  - { token: databricks, company: Databricks }
+  - { token: robinhood, company: Robinhood }
+  - { token: cloudflare, company: Cloudflare }
+  - { token: duolingo, company: Duolingo }
+  - { token: discord, company: Discord }
+  - { token: reddit, company: Reddit }
+  - { token: gitlab, company: GitLab }
+  - { token: pinterest, company: Pinterest }
+  - { token: lyft, company: Lyft }
+  - { token: datadog, company: Datadog }
+  - { token: roblox, company: Roblox }
+  - { token: brex, company: Brex }
+  - { token: scaleai, company: Scale AI }
+  - { token: andurilindustries, company: Anduril }
+
+lever:
+  - { token: palantir, company: Palantir }
+  - { token: spotify, company: Spotify }
+
+ashby:
+  - { token: ramp, company: Ramp }
+  - { token: notion, company: Notion }
+  - { token: linear, company: Linear }
+  - { token: openai, company: OpenAI }
+  - { token: replit, company: Replit }
